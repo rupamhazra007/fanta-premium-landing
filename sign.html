@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Premium Fanta</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        
+        /* Deep Rich Orange Background */
+        body { 
+            height: 100vh; display: flex; align-items: center; justify-content: center; 
+            background: linear-gradient(135deg, #d84500, #8f2900); 
+            overflow: hidden; position: relative; 
+            perspective: 1000px;
+        }
+
+        /* 🚀 Top Left Logo */
+        .top-logo {
+            position: absolute; top: 30px; left: 50px; height: 45px; 
+            cursor: pointer; z-index: 100; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+            transition: 0.3s;
+        }
+        .top-logo:hover { transform: scale(1.1) rotate(-5deg); }
+
+        /* Subtle Glowing Orbs */
+        .orb-1 {
+            position: absolute; width: 45vw; height: 45vw; background: rgba(255, 122, 0, 0.4); 
+            border-radius: 50%; top: -10%; left: -10%; filter: blur(120px); 
+            animation: orbMove 10s infinite alternate ease-in-out;
+        }
+        .orb-2 {
+            position: absolute; width: 35vw; height: 35vw; background: rgba(255, 200, 0, 0.2); 
+            border-radius: 50%; bottom: -10%; right: -10%; filter: blur(120px); 
+            animation: orbMove 12s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes orbMove { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 40px) scale(1.1); } }
+
+        /* Floating Orange Slice */
+        .orange-slice {
+            position: absolute; right: 15%; top: 10%; width: 150px; z-index: 5;
+            filter: drop-shadow(10px 10px 20px rgba(0,0,0,0.5));
+            animation: floatSpin 6s infinite linear;
+        }
+        @keyframes floatSpin { 0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } 100% { transform: translateY(0) rotate(360deg); } }
+
+        /* Premium Dark Frosted Glass Card */
+        .signup-card {
+            position: relative; z-index: 10; background: rgba(0, 0, 0, 0.25);
+            padding: 45px 50px; border-radius: 24px; backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15); width: 100%; max-width: 480px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5); color: white; text-align: center;
+        }
+
+        .signup-card h2 { font-size: 2.8rem; margin-bottom: 5px; color: white; font-family: 'Arial Black', sans-serif; text-shadow: 1px 1px 10px rgba(0,0,0,0.3); }
+        .signup-card p { color: #ddd; margin-bottom: 30px; font-size: 1rem; font-weight: bold;}
+
+        /* Form Layout */
+        .name-row { display: flex; gap: 15px; margin-bottom: 20px; }
+        .input-group { margin-bottom: 20px; position: relative; width: 100%; }
+        
+        .input-group input {
+            width: 100%; padding: 15px 20px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1); color: white; font-size: 1rem; outline: none; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .input-group input::placeholder { color: rgba(255,255,255,0.7); font-weight: 500;}
+        
+        .input-group input:focus { 
+            background: rgba(255, 255, 255, 0.2); 
+            box-shadow: 0 5px 20px rgba(255,122,0,0.5); 
+            border-color: rgba(255,255,255,0.6); 
+            transform: scale(1.03); 
+        }
+
+        /* Eye Button for Password */
+        .eye-btn {
+            position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: rgba(255,255,255,0.7);
+            cursor: pointer; font-size: 1.2rem; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; z-index: 5;
+        }
+        .eye-btn:hover { color: white; transform: translateY(-50%) scale(1.1); }
+
+        /* 🚀 FORCE VISIBLE BUTTON */
+        .btn-sign {
+            display: block !important; 
+            visibility: visible !important;
+            opacity: 1 !important; 
+            width: 100%; padding: 16px; border-radius: 12px; 
+            font-weight: 900; font-size: 1.1rem; cursor: pointer; border: none; 
+            background: #ffffff; color: #cc3d00; 
+            margin-top: 25px; 
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            position: relative; overflow: hidden; z-index: 100;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-sign:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.5); background: #fff3e0;}
+        
+        /* Button Shine Effect */
+        .btn-sign::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent);
+            transform: skewX(-20deg); animation: shine 3s infinite;
+        }
+        @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+
+        .bottom-link { 
+            display: block; width: 100%; text-align: center;
+            margin-top: 35px; 
+            color: #ddd; font-size: 0.95rem; font-weight: bold;
+        }
+        .bottom-link a { color: #ffca28; text-decoration: none; transition: 0.3s; }
+        .bottom-link a:hover { color: white; text-decoration: underline; }
+
+        @media (max-width: 500px) {
+            .name-row { flex-direction: column; gap: 20px; }
+            .signup-card { padding: 30px 25px; }
+            .top-logo { left: 20px; top: 20px; height: 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🚀 Logo Added Here -->
+    <img src="fn.png" alt="Fanta Logo" class="top-logo" onclick="window.location.href='index.html'">
+
+    <div class="orb-1"></div>
+    <div class="orb-2"></div>
+    <img src="orange2.png" alt="Orange" class="orange-slice anim-orange">
+
+    <div class="signup-card">
+        <h2 class="anim-title">JOIN US</h2>
+        <p class="anim-sub">Start your refreshing journey.</p>
+
+        <form onsubmit="event.preventDefault(); 
+            localStorage.setItem('isLoggedIn', 'true'); 
+            /* 🚀 Username save logic */
+            let fname = document.getElementById('firstName').value;
+            localStorage.setItem('userName', fname); 
+            window.location.href='home.html';">
+            
+            <div class="name-row anim-row-1">
+                <div class="input-group" style="margin-bottom: 0;">
+                    <input type="text" id="firstName" placeholder="First Name" required>
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <input type="text" placeholder="Last Name" required>
+                </div>
+            </div>
+
+            <div class="input-group anim-row-2">
+                <input type="email" placeholder="Email Address" required>
+            </div>
+            
+            <div class="input-group anim-row-3">
+                <input type="password" id="passInput" placeholder="Create Password" required>
+                <button type="button" class="eye-btn" onclick="togglePassword()">
+                    <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
+
+            <button type="submit" class="btn-sign">Create Account</button>
+        </form>
+
+        <div class="bottom-link anim-link">
+            Already a member? <a href="login.html">Sign In Here</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        let tl = gsap.timeline();
+        
+        tl.from(".signup-card", { y: 150, rotationX: 25, scale: 0.85, opacity: 0, duration: 1.2, ease: "power3.out" })
+          .from(".anim-title, .anim-sub", { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, "-=0.6")
+          .from(".anim-row-1", { x: -40, opacity: 0, duration: 0.7, ease: "power2.out" }, "-=0.4")
+          .from(".anim-row-2", { x: 40, opacity: 0, duration: 0.7, ease: "power2.out" }, "-=0.5")
+          .from(".anim-row-3", { x: -40, opacity: 0, duration: 0.7, ease: "power2.out" }, "-=0.5")
+          .from(".anim-link", { opacity: 0, duration: 0.6 }, "-=0.2")
+          .from(".anim-orange", { x: 100, y: -50, scale: 0, rotation: -180, opacity: 0, duration: 1.5, ease: "elastic.out(1, 0.5)" }, "-=1.5");
+
+        function togglePassword() {
+            const passInput = document.getElementById("passInput");
+            const eyeIcon = document.getElementById("eyeIcon");
+            
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+            } else {
+                passInput.type = "password";
+                eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+            }
+        }
+    </script>
+</body>
+</html>
